@@ -13,34 +13,17 @@
 //   console.log(`Server is running at http://localhost:${port}`);
 // })
 
-import path from "node:path";
-import { processDocument } from "./services/document.js";
-import { initQdrantCollection } from "./services/qdrant.js";
+import { searchDocuments } from "./services/query.js";
 
 async function main() {
-  console.log("Starting RAG TLC API...");
+  console.log("Iniciando a busca de documentos...");
 
-  try {
-    console.log("Inicializando  coleção Qdrant...");
-    await initQdrantCollection();
+  const result = await searchDocuments({
+    question: "Qual a receita liquida da Nike em 2022?",
+    topK: 3,
+  });
 
-    const pdfPath = path.resolve(
-      import.meta.dirname,
-      "upload/nike-10k-2023.pdf",
-    );
-    const fileName = "nike-10k-2023.pdf";
-    console.log("Processando documento PDF...");
-
-    const startTime = Date.now();
-    const result = await processDocument(pdfPath, fileName);
-    const duration = Date.now() - startTime;
-
-    console.log(`Tempo de processamento: ${duration}ms`);
-    console.log("Documento PDF processado com sucesso:", result);
-  } catch (error) {
-    console.error("Error starting RAG TLC API:", error);
-    process.exit(1);
-  }
+  console.log("Resultado da busca:", result);
 }
 
 main();
