@@ -1,29 +1,23 @@
-// import { config } from "./config.js";
+import { config } from "./config.js";
 
-// import express from "express";
+import express from "express";
+import { queryRouter } from "./routes/queryRouter.js";
 
-// const app = express();
-// const port = config.server.port;
+const app = express();
+const port = config.server.port;
 
-// app.get("/", (req, res) => res.json({
-//   message: "RAG TLC API is running"
-// }));
+app.use(express.json());
 
-// app.listen(port, () => {
-//   console.log(`Server is running at http://localhost:${port}`);
-// })
+app.get("/", (req, res) =>
+  res.json({
+    message: "RAG TLC API is running",
+  }),
+);
 
-import { searchDocuments } from "./services/query.js";
+app.use("/query", queryRouter);
 
-async function main() {
-  console.log("Iniciando a busca de documentos...");
+app.use("/document", () => {});
 
-  const result = await searchDocuments({
-    question: "Qual a receita liquida da Nike em 2022?",
-    topK: 3,
-  });
-
-  console.log("Resultado da busca:", result);
-}
-
-main();
+app.listen(port, () => {
+  console.log(`Server is running at http://localhost:${port}`);
+});

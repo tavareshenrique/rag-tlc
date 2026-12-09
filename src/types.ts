@@ -27,3 +27,16 @@ export interface QueryResponse {
   answer: SearchResult[];
   countChunks: number;
 }
+
+type Source = {
+  fileName: string;
+  page?: number;
+  score: number;
+};
+
+export interface RagResponse {
+  question: string;
+  answer: string;
+  sources: Source[];
+  tokensUsed?: number;
+}
